@@ -2,14 +2,122 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#140929" />
     <title>Wheel of Fortune</title>
-    <link rel="stylesheet" href="./style.css" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23152452' stroke='%23ffb300' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23ffb300'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./src/styles/main.css" />
   </head>
 
   <body>
-    <div id="wheel"></div>
+    <div id="app" class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-emblem" aria-hidden="true">
+            <svg viewBox="0 0 28 28" fill="none">
+              <circle cx="14" cy="14" r="11.5" stroke="#ffb300" stroke-width="2.2" />
+              <path d="M14 2.5V25.5M2.5 14H25.5" stroke="#ffb300" stroke-width="1.4" stroke-opacity="0.65" />
+              <circle cx="14" cy="14" r="3.8" fill="#ffb300" />
+            </svg>
+          </div>
+          <h1 class="brand-title">Wheel of Fortune</h1>
+        </div>
 
-    <script type="module" src="./script.js"></script>
+        <button
+          type="button"
+          id="btn-sound"
+          class="icon-btn"
+          aria-label="Toggle sound"
+          aria-pressed="true"
+          title="Toggle sound (M)"
+        >
+          <svg class="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+          </svg>
+          <svg class="icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+            <line x1="23" y1="9" x2="17" y2="15" />
+            <line x1="17" y1="9" x2="23" y2="15" />
+          </svg>
+        </button>
+      </header>
+
+      <main class="workspace">
+        <section class="stage-section" aria-label="Wheel Stage">
+          <div class="stage-status-wrap" aria-live="polite">
+            <div id="status-pill" class="status-pill">
+              <span id="status-kicker" class="status-kicker">Sector</span>
+              <strong id="status-value" class="status-value">1</strong>
+            </div>
+          </div>
+
+          <div id="wheel-stage" class="wheel-stage"></div>
+
+          <p class="stage-hint">
+            Click center hub or press <kbd>Space</kbd> to spin
+          </p>
+        </section>
+
+        <aside class="control-dock" aria-label="Controls">
+          <div class="dock-primary">
+            <button type="button" id="btn-spin-random" class="spin-cta">
+              <svg class="spin-cta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+                <polyline points="21 3 21 9 15 9" />
+              </svg>
+              <span class="spin-cta-text">Random</span>
+              <kbd class="spin-cta-kbd">Space</kbd>
+            </button>
+
+            <div class="stepper" role="group" aria-label="Number of sectors">
+              <button
+                type="button"
+                id="btn-count-dec"
+                class="stepper-btn"
+                aria-label="Decrease sectors"
+              >
+                −
+              </button>
+              <div class="stepper-readout">
+                <span id="count-value" class="stepper-num">8</span>
+                <span class="stepper-caption">sectors</span>
+              </div>
+              <button
+                type="button"
+                id="btn-count-inc"
+                class="stepper-btn"
+                aria-label="Increase sectors"
+              >
+                +
+              </button>
+            </div>
+          </div>
+
+          <div class="dock-sectors">
+            <div class="section-head">
+              <span class="section-title">Sectors</span>
+            </div>
+            <div id="sector-grid" class="sector-grid"></div>
+          </div>
+        </aside>
+      </main>
+    </div>
+
+    <script type="module" src="./src/main.js"></script>
   </body>
 </html>
